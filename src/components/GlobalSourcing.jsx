@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { glass, btn, inp, scoreColor, fmtRevenue } from '../styles/globals';
 import { Spinner } from './ui/Common';
 import { ALL_CHANNELS, REGIONS, CATEGORIES, PLATFORMS_F } from '../data/channels';
+import { useWorkflow } from '../context/WorkflowContext';
+import WorkflowBanner from './WorkflowBanner';
 
 export default function GlobalSourcing() {
+  const { sendToNext, workflow } = useWorkflow();
   const [region,   setRegion]   = useState('전체');
   const [category, setCategory] = useState('전체');
   const [platform, setPlatform] = useState('전체');
@@ -82,6 +85,7 @@ export default function GlobalSourcing() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <WorkflowBanner currentTab="sourcing" />
       {/* 크롤러 패널 */}
       <div style={{ ...glass, padding: 22, border: '1px solid rgba(16,185,129,0.3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
@@ -321,6 +325,23 @@ export default function GlobalSourcing() {
                       <span style={{ color: '#ccc', fontSize: 12 }}>{a}</span>
                     </div>
                   ))}
+                  {/* ── 워크플로우 전달 버튼 ── */}
+                  <div style={{ marginTop: 18, padding: '14px 16px', background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                    <div>
+                      <div style={{ color: '#a78bfa', fontSize: 12, fontWeight: 700 }}>🔗 워크플로우 연결</div>
+                      <div style={{ color: '#555', fontSize: 11, marginTop: 2 }}>분석 결과를 다음 단계로 자동 전달합니다</div>
+                    </div>
+                    <button
+                      id="btn-send-to-analysis"
+                      onClick={() => sendToNext(
+                        'selectedChannel',
+                        { name: selected.name, topProduct: selected.topProduct, platform: selected.platform, category: selected.category, estRevenue: selected.estRevenue, ctr: selected.ctr, commRate: selected.commRate },
+                        'analysis'
+                      )}
+                      style={{ ...btn('#7c3aed'), padding: '10px 20px', fontSize: 12 }}>
+                      🔍 아이템 분석으로 전달 →
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
