@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useCallback } from 'react';
 /**
  * WorkflowContext
  * 각 탭간 데이터를 공유하는 전역 상태.
- * 워크플로우: 소싱 → 아이템분석 → 대본생성 → 음성스튜디오 → 플랫폼전략 → 수익시뮬
+ * 워크플로우: 소싱 → 아이템분석 → 대본생성 → 음성스튜디오 → 플랫폼전략 → 쇼츠제작실
  */
 
 const WorkflowContext = createContext(null);
@@ -20,6 +20,8 @@ export function WorkflowProvider({ children, onTabSwitch }) {
     optimizedScript: null,      // string
     // ⑤ 플랫폼 전략 결과
     platformStrategy: null,     // { youtube, instagram, crossPlatform }
+    // ⑥ 쇼츠 제작 데이터
+    shortsCreated: null,        // { scenes, thumbnail, bgm, checklist }
     // 워크플로우 히스토리 (어떤 단계까지 완료했는지)
     completedSteps: [],
   });
@@ -41,6 +43,7 @@ export function WorkflowProvider({ children, onTabSwitch }) {
       generatedScript: null,
       optimizedScript: null,
       platformStrategy: null,
+      shortsCreated: null,
       completedSteps: [],
     });
   }, []);
@@ -76,4 +79,5 @@ export const WORKFLOW_STEPS = [
   { key: 'generatedScript', tab: 'script',      label: '대본 생성',         icon: '📝' },
   { key: 'optimizedScript', tab: 'voice',       label: '음성 최적화',       icon: '🎙️' },
   { key: 'platformStrategy',tab: 'strategy',    label: '플랫폼 전략',       icon: '🚀' },
+  { key: 'shortsCreated',   tab: 'creator',     label: '쇼츠 제작실',       icon: '🎬' },
 ];

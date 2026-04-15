@@ -6,6 +6,7 @@ import ItemAnalysis      from './components/ItemAnalysis';
 import ScriptGenerator   from './components/ScriptGenerator';
 import VoiceStudio       from './components/VoiceStudio';
 import PlatformStrategy  from './components/PlatformStrategy';
+import ShortsCreator     from './components/ShortsCreator';
 import RevenueSimulator  from './components/RevenueSimulator';
 import CompetitorMonitor from './components/CompetitorMonitor';
 
@@ -16,6 +17,7 @@ const TABS = [
   { id: 'script',      label: '📝 대본 생성',         icon: '📝' },
   { id: 'voice',       label: '🎙️ 음성 스튜디오',    icon: '🎙️' },
   { id: 'strategy',    label: '🚀 플랫폼 전략',       icon: '🚀' },
+  { id: 'creator',     label: '🎬 쇼츠 제작실',       icon: '🎬' },
   { id: 'revenue',     label: '💰 수익 시뮬',         icon: '💰' },
   { id: 'competitor',  label: '👁️ 경쟁사 모니터',    icon: '👁️' },
 ];
@@ -36,6 +38,7 @@ function AppInner() {
       case 'script':     return <ScriptGenerator />;
       case 'voice':      return <VoiceStudio />;
       case 'strategy':   return <PlatformStrategy />;
+      case 'creator':    return <ShortsCreator />;
       case 'revenue':    return <RevenueSimulator />;
       case 'competitor': return <CompetitorMonitor />;
       default:           return <Dashboard />;

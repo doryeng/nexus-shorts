@@ -5,7 +5,7 @@ import { useWorkflow } from '../context/WorkflowContext';
 import WorkflowBanner from './WorkflowBanner';
 
 export default function PlatformStrategy() {
-  const { workflow } = useWorkflow();
+  const { workflow, sendToNext } = useWorkflow();
   const [topic,    setTopic]    = useState('');
   const [loading,  setLoading]  = useState(false);
   const [strategy, setStrategy] = useState(null);
@@ -151,6 +151,23 @@ export default function PlatformStrategy() {
                 <span style={{ color: '#ccc', fontSize: 12, lineHeight: 1.5, paddingTop: 2 }}>{step}</span>
               </div>
             ))}
+          </div>
+
+          {/* 쇼츠 제작실로 전달 버튼 */}
+          <div style={{ ...glass, padding: 18, border: '1px solid rgba(124,58,237,0.3)', background: 'rgba(124,58,237,0.05)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <div style={{ color: '#a78bfa', fontSize: 13, fontWeight: 700, marginBottom: 4 }}>🎬 쇼츠 제작실로 이동</div>
+                <div style={{ color: '#555', fontSize: 11 }}>전략이 수립되었습니다. 지금 영상을 제작해보세요!</div>
+              </div>
+              <button
+                id="btn-to-creator"
+                onClick={() => sendToNext('platformStrategy', strategy, 'creator')}
+                style={{ ...btn(), background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', padding: '10px 22px', fontSize: 13, fontWeight: 700 }}
+              >
+                🎬 보내기 →
+              </button>
+            </div>
           </div>
         </>
       )}
